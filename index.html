@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Shelly Dimmer Control</title>
+</head>
+<body>
+  <h2>Shelly Dimmer</h2>
+
+  <label for="brightness">Helligkeit (%): </label>
+  <input type="number" id="brightness" min="0" max="100" value="50">
+  <button onclick="setBrightness()">Einschalten / Dimmen</button>
+
+  <script>
+    function setBrightness() {
+      const brightness = document.getElementById("brightness").value;
+      fetch("https://shelly-129.eu.shelly.cloud/device/light/control", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: new URLSearchParams({
+          id: "e86beae4a928",       // hier Device-ID eintragen
+          auth_key: "MTExYWYwdWlk50C7C5BB5DE3A6C92F2AA99922FFC3075E03A8A8809BE8ADF82FD9E7AB78200A7B22053A1437568A", // hier dein Cloud-Token eintragen
+          turn: "on",
+          brightness: brightness
+        })
+      })
+      .then(response => response.json())
+      .then(data => alert("Ergebnis: " + JSON.stringify(data)))
+      .catch(err => alert("Fehler: " + err));
+    }
+  </script>
+</body>
+</html>
